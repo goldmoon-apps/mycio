@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이 CIO · 월급날까지 써도 되는 돈이 보이는 황금달력 가계부</title>
+<meta name="description" content="카드 · 은행 알림으로 저절로 기록하고, 카드값 · 대출 이자 · 1년 큰 돈까지 미리 빼서 월급날까지 써도 되는 돈을 알려 주는 안드로이드 가계부. 가입 없음 · 서버 없음.">
+<style>
+  :root{--bg:#F4F1EA;--card:#FFFDF8;--line:#E7DFCF;--gold:#9C7A3C;--gold2:#C9A45C;--ink:#2A2620;--sub:#6F675B;--green:#2E7D32;--red:#C0392B;--dark:#1F1C17}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
+  a{color:var(--gold)}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+  header.hero{padding:28px 0 8px}
+  .brand{font-size:14px;color:var(--sub);letter-spacing:.02em}
+  h1{font-size:28px;line-height:1.3;margin:6px 0 10px}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lead{color:var(--sub);font-size:16px;margin:0 0 16px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .btn{display:inline-block;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+  .btn.pri{background:var(--gold);color:#fff}
+  .btn.sec{background:#EFE7D6;color:var(--gold)}
+  section{margin-top:28px}
+  h2{font-size:20px;margin:0 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .grid3{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:600px){.grid3{grid-template-columns:repeat(3,1fr)}}
+  .feat b{display:block;font-size:16px;margin-bottom:4px}
+  .feat span{color:var(--sub);font-size:14px}
+  .note{color:var(--sub);font-size:13px}
+  /* 황금달력 연습 */
+  .demo-top{background:var(--dark);color:#F3E3BE;border-radius:16px;padding:16px;margin-bottom:10px}
+  .demo-top .k{font-size:13px;opacity:.85}
+  .demo-top .v{font-size:30px;font-weight:800;color:var(--gold2)}
+  .demo-top .s{font-size:13px;opacity:.85}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal .h{text-align:center;font-size:12px;color:var(--sub)}
+  .cal .h.sun{color:var(--red)}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:58px;padding:3px 2px;text-align:center;font-size:12px;cursor:pointer}
+  .day.empty{background:transparent;border:none;cursor:default}
+  .day .n{font-weight:700}
+  .day .in{color:var(--green);font-size:10.5px}
+  .day .out{color:var(--gold);font-size:10.5px;font-weight:700}
+  .day.sel{outline:2px solid var(--gold);background:#F6EEDC}
+  .day.sun .n{color:var(--red)}
+  .detail{margin-top:10px}
+  .row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+  .row:first-child{border-top:none}
+  .row .amt.in{color:var(--green)}
+  .row .amt.out{color:var(--gold)}
+  .row small{display:block;color:var(--sub);font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{border-top:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top}
+  th{color:var(--sub);font-weight:600;font-size:13px;border-top:none}
+  ol.steps{padding-left:20px;margin:0}
+  ol.steps li{margin:6px 0}
+  .mock{border:1px dashed var(--gold2);border-radius:12px;padding:12px;background:#FBF6EA;font-size:13px;color:var(--sub);margin-top:8px}
+  .mock b{color:var(--ink)}
+  footer{margin-top:36px;color:var(--sub);font-size:13px;text-align:center}
+  .tag{display:inline-block;font-size:12px;background:#EFE7D6;color:var(--gold);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="brand">골드문 GoldMoon · 안드로이드 앱 · 비공개 테스트 중</div>
+  <h1>월급날까지 <em>써도 되는 돈</em>이<br>매일 보이는 가계부, 마이 CIO</h1>
+  <p class="lead">카드 · 은행 알림으로 쓴 돈을 저절로 기록하고, 앞으로 나갈 카드값 · 대출 이자 · 1년에 한 번 나가는 큰 돈까지 미리 빼서 <b>지금 써도 되는 돈</b>을 알려 드려요.</p>
+  <div class="btns">
+    <a class="btn pri" href="#join">비공개 테스터 신청</a>
+    <a class="btn sec" href="#demo">황금달력 눌러 보기</a>
+  </div>
+  <p class="note">가입 없음 · 만든 곳 서버 없음 · 기록은 내 폰에만</p>
+</header>
+
+<section>
+  <h2>이런 걸 해요</h2>
+  <div class="grid3">
+    <div class="card feat"><b>저절로 기록</b><span>카드사 · 은행 앱의 결제 · 입출금 알림을 읽어 기록해요. 처음 보는 알림은 '확인 필요' 로 모아 두고, 한 번 고치면 다음부터 자동이에요.</span></div>
+    <div class="card feat"><b>써도 되는 돈</b><span>이번 달 수입에서 매달 나가는 돈 · 카드값 · 모아야 할 돈을 먼저 빼고, 남은 돈과 하루에 쓸 돈을 보여 드려요.</span></div>
+    <div class="card feat"><b>황금달력</b><span>들어올 돈 · 나갈 돈 · 카드값을 날짜마다 미리 보여 줘요. 자동차세 · 명절 · 보험 연납 같은 큰 돈에 깜짝 놀라지 않게요.</span></div>
+  </div>
+</section>
+
+<section id="demo">
+  <h2>황금달력 눌러 보기 <span class="note">(예시 값이에요)</span></h2>
+  <div class="demo-top">
+    <div class="k">월급날까지 써도 되는 돈</div>
+    <div class="v" id="leftv">412,000원</div>
+    <div class="s">하루 18,700원 · 22일 남음 · 날짜를 누르면 그날 돈이 보여요</div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>12월 (예시)</b><span class="note">초록 = 들어올 돈 · 금색 = 나갈 돈</span></div>
+    <div class="cal" id="cal"></div>
+    <div class="detail" id="detail"></div>
+  </div>
+  <p class="note">실제 앱에서는 내 매달 나가는 돈 · 카드 결제일 · 수입 날짜로 채워지고, 나간 돈은 실제 기록과 짝지어 ✓ 표시돼요.</p>
+</section>
+
+<section>
+  <h2>기록은 내 폰에만</h2>
+  <div class="card">
+    <div class="row"><span>가입 · 로그인</span><span>없어요</span></div>
+    <div class="row"><span>만든 곳 서버</span><span>없어요 — 만든 사람도 내 기록을 볼 수 없어요</span></div>
+    <div class="row"><span>문자(SMS) 권한</span><span>쓰지 않아요(알림 읽기만)</span></div>
+    <div class="row"><span>카드 · 계좌 번호</span><span>전체는 저장하지 않아요(끝 4자리만)</span></div>
+    <div class="row"><span>폰을 바꿀 때</span><span>내가 고른 곳(내 파일 · 구글 드라이브)에 백업 파일로</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>인터넷을 쓰는 기능(내가 켤 때만)</h2>
+  <div class="card">
+    <table>
+      <tr><th>기능</th><th>무엇이 나가나요</th></tr>
+      <tr><td>AI 도우미</td><td>질문에 필요한 기록 요약(금액 · 가게 · 분류 · 날짜)을 내가 연결한 AI(제미나이 등)로. 저장된 기분 기록은 보내지 않아요</td></tr>
+      <tr><td>내 구글 시트로 보내기</td><td>내 구글 계정의 시트에 기록을 한 줄씩(앱이 만든 파일만)</td></tr>
+      <tr><td>백업</td><td>내가 고른 위치에 백업 파일 저장(AI 키는 넣지 않음)</td></tr>
+      <tr><td>환율</td><td>해외 결제 원화를 어림할 때 통화 이름(예: USD)만 보내고 환율을 받아요</td></tr>
+      <tr><td>음성 호출어</td><td>처음 켤 때 공개 음성 모델 파일을 내려받기만 해요</td></tr>
+      <tr><td>의견 보내기</td><td>내 메일 앱으로 내가 보낼 때만</td></tr>
+    </table>
+    <p class="note" style="margin:8px 0 0">자세한 내용은 <a href="privacy/">개인정보 처리방침</a>에 있어요.</p>
+  </div>
+</section>
+
+<section>
+  <h2>처음 켤 때 보이는 화면</h2>
+  <div class="card">
+    <p style="margin:0 0 6px">카드 · 은행 알림을 읽으려면 휴대폰 설정에서 <b>알림 읽기(알림 접근)</b>를 허용해야 해요. 이때 휴대폰이 아래처럼 겁나는 경고를 보여 주는데, 모든 알림 읽기 앱에 똑같이 나오는 안드로이드 기본 문구예요.</p>
+    <div class="mock"><b>'마이 CIO' 에 알림 접근을 허용할까요?</b><br>연락처 이름, 받은 메시지 등 개인 정보를 포함한 모든 알림을 읽을 수 있습니다 …<br><span style="float:right"><b>허용</b> · 허용 안함</span><div style="clear:both"></div></div>
+    <p class="note" style="margin:8px 0 0">마이 CIO 는 내가 고른 카드사 · 은행 앱 알림에서 금액 · 가게 · 날짜만 기록하고, 다른 앱 알림(메시지 등)의 내용은 저장하지 않아요. 앱 안 '설정 › 카드 · 은행 알림 읽기' 에서 언제든 끌 수 있어요.</p>
+  </div>
+</section>
+
+<section id="join">
+  <span class="tag">비공개 테스트 · 14일</span>
+  <h2>테스터 참여 방법</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>신청</b> — 아래 [테스터 신청 메일] 을 눌러 <b>플레이 스토어에 쓰는 구글 계정 이메일</b>을 보내 주세요.</li>
+      <li><b>초대</b> — 테스트 링크를 메일로 보내 드려요. 링크에서 [테스터 되기] 를 누르세요.</li>
+      <li><b>설치</b> — 플레이 스토어에서 마이 CIO 를 설치해요(업데이트도 플레이가 알아서).</li>
+      <li><b>14일 유지</b> — 출시하려면 테스터 12명이 14일 동안 앱을 지우지 않아야 해요. 매일 열지 않아도 괜찮아요.</li>
+      <li><b>의견</b> — 앱 안 '설정 › 의견 보내기' 로 막힌 곳 · 이상한 숫자를 알려 주세요.</li>
+    </ol>
+    <div class="btns" style="margin-top:12px"><a class="btn pri" id="mail" href="#">테스터 신청 메일</a></div>
+    <p class="note" style="margin:6px 0 0">'어디서 알게 됐나요 · 하는 일' 은 선택이에요. 받은 이메일은 테스트 초대에만 쓰고, 테스트가 끝나면 지워요.</p>
+  </div>
+</section>
+
+<section>
+  <h2>지금 어디까지 시험했나요(솔직하게)</h2>
+  <div class="card">
+    <div class="row"><span>휴대폰</span><span>안드로이드만(아이폰은 아직 안 돼요). 만든 사람의 갤럭시 한 대에서 매일 쓰며 고치는 중이에요</span></div>
+    <div class="row"><span>실제 알림으로 확인한 곳</span><span>NH농협카드 · KB국민카드 · 하나카드 · 삼성카드(문자) · 토스 · 네이버페이 · NH농협은행 · KB국민은행 · 우리은행 · 카카오뱅크 · 케이뱅크 · DB저축은행(문자)</span></div>
+    <div class="row"><span>그 밖의 카드사 · 은행</span><span>목록에서 고를 수 있지만 처음엔 '확인 필요' 로 들어올 수 있어요(한 번 고치면 다음부터 자동)</span></div>
+    <div class="row"><span>테스트판이라</span><span>가끔 숫자가 틀리거나 알림을 못 읽을 수 있어요. 알려 주시면 고쳐서 다시 올려요</span></div>
+  </div>
+</section>
+
+<footer>
+  만든 곳 골드문 GoldMoon · 문의 <a href="mailto:goldmoon.mycio@gmail.com">goldmoon.mycio@gmail.com</a> · <a href="privacy/">개인정보 처리방침</a>
+</footer>
+</div>
+
+<script>
+// 테스터 신청 메일(받는 곳 · 제목 · 빈칸)
+(function(){
+  var body = "플레이 스토어에 쓰는 구글 계정 이메일: \n\n어디서 알게 됐나요(선택): 지인 / 인스타 / 블로그 / 기타\n하는 일(선택): 직장인 / 1인 사업자 / 기타\n쓰는 폰(선택): \n";
+  document.getElementById('mail').href = "mailto:goldmoon.mycio@gmail.com?subject=" + encodeURIComponent("마이 CIO 테스터 신청") + "&body=" + encodeURIComponent(body);
+})();
+// 황금달력 연습(예시 값)
+(function(){
+  var ev = {
+    1:[["out","카드값(예시 카드)",820000,"지난달 쓴 카드값 · 결제예정 안내 금액"],["out","대출 이자",350000,"매달 나가는 돈"]],
+    5:[["out","보험료",120000,"통장 자동이체"]],
+    10:[["out","통신비",60000,"자동이체"]],
+    15:[["out","학원비",250000,"매달 나가는 돈"]],
+    20:[["out","적금",300000,"모으는 돈 · 내 다른 통장으로"]],
+    25:[["in","월급",3000000,"수입 항목에 정한 날"],["out","관리비",180000,"매달 나가는 돈"]],
+    28:[["out","자동차세 모으기",50000,"1년 큰 돈 · 6월 · 12월 고지에 대비해 매달 나눠 모음"]],
+    31:[["out","명절 모으기",60000,"1년 큰 돈 · 설에 대비"]]
+  };
+  var cal=document.getElementById('cal'), det=document.getElementById('detail');
+  var hs=["일","월","화","수","목","금","토"];
+  hs.forEach(function(h,i){var d=document.createElement('div');d.className='h'+(i==0?' sun':'');d.textContent=h;cal.appendChild(d);});
+  var first=2; // 12/1 = 화요일(예시)
+  for(var i=0;i<first;i++){var e=document.createElement('div');e.className='day empty';cal.appendChild(e);}
+  function man(v){return v>=10000?(Math.round(v/1000)/10).toString().replace(/\.0$/,'')+'만':v.toLocaleString();}
+  function won(v){return v.toLocaleString()+'원';}
+  function show(n,el){
+    document.querySelectorAll('.day.sel').forEach(function(x){x.classList.remove('sel');});
+    if(el) el.classList.add('sel');
+    var list=ev[n]||[];
+    var h='<div class="row"><b>12월 '+n+'일</b><span class="note">'+(list.length?'':'이날은 들어오고 나갈 돈이 없어요')+'</span></div>';
+    list.forEach(function(x){h+='<div class="row"><span>'+x[1]+'<small>'+x[3]+'</small></span><span class="amt '+x[0]+'">'+(x[0]=='in'?'+':'−')+won(x[2])+'</span></div>';});
+    det.innerHTML=h;
+  }
+  for(var d=1;d<=31;d++){
+    var c=document.createElement('div'); var dow=(first+d-1)%7;
+    c.className='day'+(dow==0?' sun':'');
+    var ins=0,outs=0;(ev[d]||[]).forEach(function(x){if(x[0]=='in')ins+=x[2];else outs+=x[2];});
+    c.innerHTML='<div class="n">'+d+'</div>'+(ins?'<div class="in">+'+man(ins)+'</div>':'')+(outs?'<div class="out">'+man(outs)+'</div>':'');
+    (function(n,el){el.onclick=function(){show(n,el);};})(d,c);
+    cal.appendChild(c);
+  }
+  show(1, cal.querySelectorAll('.day:not(.empty)')[0]);
+})();
+</script>
+</body>
+</html>
