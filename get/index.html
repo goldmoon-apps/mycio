@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- 초안 2026-12-30 운영총괄(집 노트북). 올릴 자리 후보 = goldmoon-apps.github.io/mycio/get/ (아직 안 올림, 회장님 승인 뒤 앱 대화창이 올림)
+     목적: 인스타 프로필 링크(하루머니 · 트렌드시그널)에서 플레이 주소가 인스타 안 브라우저에 멈추는 문제를 '한 번 거쳐 가는 페이지'로 피함.
+     자동으로 넘기지 않음(인스타 안 브라우저는 사람이 누른 버튼만 바깥 앱으로 넘겨 주는 경우가 많음). -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이 CIO 받기</title>
+<meta name="description" content="월급날까지 써도 되는 돈을 매일 알려 주는 안드로이드 가계부, 마이 CIO">
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:#faf7ef;color:#222;}
+  main{max-width:420px;margin:0 auto;padding:40px 22px 32px;text-align:center;}
+  img.icon{width:88px;height:88px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+  h1{font-size:24px;margin:16px 0 6px;}
+  p.lead{font-size:16px;line-height:1.5;margin:0 0 26px;color:#444;}
+  a.btn{display:block;padding:16px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;margin:0 0 12px;}
+  a.main{background:#1f7a4d;color:#fff;}
+  a.sub{background:#fff;color:#1f7a4d;border:2px solid #1f7a4d;}
+  .help{font-size:14px;line-height:1.6;color:#555;background:#fff;border-radius:12px;padding:14px 16px;text-align:left;margin-top:18px;}
+  .help b{color:#222;}
+  .small{font-size:13px;color:#777;margin-top:20px;line-height:1.6;}
+  .small a{color:#1f7a4d;}
+  code{word-break:break-all;font-size:12px;}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../icon.png" alt="마이 CIO 아이콘">
+  <h1>마이 CIO</h1>
+  <p class="lead">월급날까지 '써도 되는 돈'을<br>매일 알려 주는 안드로이드 가계부</p>
+
+  <!-- 1) 플레이 스토어 앱을 바로 여는 버튼(안 되면 플레이 웹 페이지로) -->
+  <a class="btn main" href="intent://details?id=com.goldmoon.mycio#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.goldmoon.mycio;end">플레이 스토어에서 받기</a>
+  <!-- 2) 1번이 안 될 때: 플레이 스토어 앱 주소 -->
+  <a class="btn sub" href="market://details?id=com.goldmoon.mycio">안 열리면 여기를 눌러 주세요</a>
+
+  <div class="help">
+    <b>그래도 안 열리면</b><br>
+    화면 오른쪽 위 점 세 개(⋮)를 눌러 크롬 같은 다른 브라우저로 이 페이지를 연 뒤, 위 버튼을 다시 눌러 주세요.
+  </div>
+
+  <p class="small">
+    안드로이드 전용이에요(아이폰은 아직 안 돼요).<br>
+    <a href="../">앱 소개 보기</a> · 플레이 주소: <code>https://play.google.com/store/apps/details?id=com.goldmoon.mycio</code>
+  </p>
+</main>
+</body>
+</html>
